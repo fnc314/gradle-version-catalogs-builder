@@ -3,7 +3,7 @@
 Convention settings plugin for multi-project Gradle builds and version catalog builder orchestration.
 
 [![CI](https://github.com/fnc314/gradle-version-catalogs-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/fnc314/gradle-version-catalogs-builder/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.2.0-blue.svg)](https://github.com/fnc314/gradle-version-catalogs-builder/releases)
+[![Version](https://img.shields.io/badge/version-4.0.0-blue.svg)](https://github.com/fnc314/gradle-version-catalogs-builder/releases)
 
 ## Overview
 
@@ -30,7 +30,7 @@ In your `settings.gradle.kts`:
 
 ```kotlin
 plugins {
-    id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "3.2.0"
+    id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "4.0.0"
 }
 ```
 
@@ -39,7 +39,7 @@ Or declare it in your `settings.gradle.kts` using a version catalog:
 ```toml
 # gradle/libs.versions.toml
 [plugins]
-version-catalogs-builder = { id = "dev.fnc314.gradle.plugins.version-catalogs-builder.settings", version = "3.2.0" }
+version-catalogs-builder = { id = "dev.fnc314.gradle.plugins.version-catalogs-builder.settings", version = "4.0.0" }
 ```
 
 ## Samples

@@ -1,5 +1,5 @@
 plugins {
-  id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "3.2.0"
+  id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "4.0.0"
 }
 
 versionCatalogsBuilder {

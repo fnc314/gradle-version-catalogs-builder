@@ -145,21 +145,21 @@ Catalogs Builder Gradle Settings Plugin</h1>
 <p>Convention settings plugin for multi-project Gradle builds and
 version catalog builder orchestration.</p>
 <p><a
-href="https://github.com/fnc314/version-catalogs-builder-gradle-settings-plugin/actions/workflows/ci.yml"><img
-src="https://github.com/fnc314/version-catalogs-builder-gradle-settings-plugin/actions/workflows/ci.yml/badge.svg"
+href="https://github.com/fnc314/gradle-version-catalogs-builder/actions/workflows/ci.yml"><img
+src="https://github.com/fnc314/gradle-version-catalogs-builder/actions/workflows/ci.yml/badge.svg"
 alt="CI" /></a> <a
-href="https://github.com/fnc314/version-catalogs-builder-gradle-settings-plugin/releases"><img
-src="https://img.shields.io/badge/version-3.2.0-blue.svg"
+href="https://github.com/fnc314/gradle-version-catalogs-builder/releases"><img
+src="https://img.shields.io/badge/version-4.0.0-blue.svg"
 alt="Version" /></a></p>
 <h2 id="overview">Overview</h2>
 <p>When designing multi-project Gradle architectures, monorepos, or
 isolated composite builds, sub-builds often need access to centralized
 version catalogs (<code>libs</code>, <code>tools</code>,
 <code>local</code>).</p>
-<p>The <code>version-catalogs-builder-gradle-settings-plugin</code>
-focuses strictly on <strong>one single responsibility</strong>:
-discovering your workspace root and registering version catalogs into
-Gradle's <code>dependencyResolutionManagement</code>.</p>
+<p>The <code>gradle-version-catalogs-builder</code> focuses strictly on
+<strong>one single responsibility</strong>: discovering your workspace
+root and registering version catalogs into Gradle's
+<code>dependencyResolutionManagement</code>.</p>
 <p>It deliberately does <strong>NOT</strong> configure repository
 handlers, enable feature previews, or register included builds.</p>
 <h3 id="key-capabilities">Key Capabilities</h3>
@@ -168,8 +168,9 @@ handlers, enable feature previews, or register included builds.</p>
 root by looking for
 <code>gradle/wrapper/gradle-wrapper.properties</code> or
 <code>.git</code>, with <code>gradle.properties</code>
-(<code>dev.fnc314.version-catalogs-builder.root</code>) and environment
-variable fallbacks (<code>VERSION_CATALOGS_BUILDER_ROOT</code>,
+(<code>dev.fnc314.gradle.plugins.version-catalogs-builder.root</code>)
+and environment variable fallbacks
+(<code>VERSION_CATALOGS_BUILDER_ROOT</code>,
 <code>WORKSPACE_ROOT</code>).</li>
 <li><strong>Declarative Version Catalog Registration</strong>:
 <ul>
@@ -198,14 +199,14 @@ comparing prior and subsequent declarations via
 <p>In your <code>settings.gradle.kts</code>:</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>plugins <span class="op">{</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    id<span class="op">(</span><span class="st">&quot;dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin&quot;</span><span class="op">)</span> version <span class="st">&quot;3.2.0&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    id<span class="op">(</span><span class="st">&quot;dev.fnc314.gradle.plugins.version-catalogs-builder.settings&quot;</span><span class="op">)</span> version <span class="st">&quot;4.0.0&quot;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Or declare it in your <code>settings.gradle.kts</code> using a
 version catalog:</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode toml"><code class="sourceCode toml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gradle/libs.versions.toml</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">[plugins]</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">version-catalogs-builder</span> <span class="op">=</span> <span class="op">{ </span><span class="dt">id</span><span class="op"> =</span> <span class="st">&quot;dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin&quot;</span><span class="op">, </span><span class="dt">version</span><span class="op"> =</span> <span class="st">&quot;3.2.0&quot;</span><span class="op"> }</span></span></code></pre></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">version-catalogs-builder</span> <span class="op">=</span> <span class="op">{ </span><span class="dt">id</span><span class="op"> =</span> <span class="st">&quot;dev.fnc314.gradle.plugins.version-catalogs-builder.settings&quot;</span><span class="op">, </span><span class="dt">version</span><span class="op"> =</span> <span class="st">&quot;4.0.0&quot;</span><span class="op"> }</span></span></code></pre></div>
 <h2 id="samples">Samples</h2>
 <ul>
 <li><a
@@ -226,7 +227,7 @@ root.</li>
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// settings.gradle.kts</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>versionCatalogsBuilder <span class="op">{</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Optional workspace root override. By default, auto-resolved via:</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 1. dev.fnc314.version-catalogs-builder.root in gradle.properties</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 1. dev.fnc314.gradle.plugins.version-catalogs-builder.root in gradle.properties</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 2. VERSION_CATALOGS_BUILDER_ROOT environment variable</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 3. WORKSPACE_ROOT environment variable</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 4. Upwards filesystem traversal for gradle/wrapper/gradle-wrapper.properties or .git</span></span>
@@ -248,9 +249,9 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb3-1"><a hr
 <h3 id="gradle-properties-gradleproperties">Gradle Properties
 (<code>gradle.properties</code>)</h3>
 <ul>
-<li><code>dev.fnc314.version-catalogs-builder.root</code>: Explicit root
-path override.</li>
-<li><code>dev.fnc314.version-catalogs-builder.default-catalog-name</code>:
+<li><code>dev.fnc314.gradle.plugins.version-catalogs-builder.root</code>:
+Explicit root path override.</li>
+<li><code>dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name</code>:
 Overrides default catalog name used for conflict detection with
 <code>gradle/libs.versions.toml</code> (defaults to
 <code>dependencyResolutionManagement.defaultLibrariesExtensionName</code>
