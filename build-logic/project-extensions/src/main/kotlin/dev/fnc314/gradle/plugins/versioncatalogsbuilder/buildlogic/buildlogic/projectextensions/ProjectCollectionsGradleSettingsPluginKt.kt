@@ -1,4 +1,4 @@
-package dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions
+package dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions
 
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
@@ -57,7 +57,7 @@ fun MavenPublication.defaultConfigs(project: Project, publicationName: String) {
     inceptionYear.set("2025")
     packaging = "jar"
     version = project.version.toString()
-    url.set("https://www.fnc314.dev/${project.name}")
+    url.set("https://${project.name}.fnc314.dev")
     developers {
       developer {
         id.set("fnc314")

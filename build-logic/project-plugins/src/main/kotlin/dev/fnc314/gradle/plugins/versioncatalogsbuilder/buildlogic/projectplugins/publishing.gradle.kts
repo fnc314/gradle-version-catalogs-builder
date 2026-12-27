@@ -1,5 +1,5 @@
 @file:Suppress("UnstableApiUsage")
-package dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.projectplugins
+package dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.projectplugins
 
 import org.gradle.plugin.compatibility.compatibility
 
@@ -28,16 +28,16 @@ signing {
 }
 
 gradlePlugin {
-  website = "https://www.fnc314.dev/${project.name}"
+  website = "https://${project.name}.fnc314.dev"
   vcsUrl = "https://github.com/fnc314/${project.name}"
   isAutomatedPublishing = true
   // Define the plugin
   plugins.create("versionCatalogsBuilderGradleSettingsPlugin") {
-    id = "dev.fnc314.gradle.plugins.settings.${project.name}"
-    implementationClass = "dev.fnc314.gradle.plugins.settings.versioncatalogsbuildergradlesettingsplugin.VersionCatalogsBuilderGradleSettingsPlugin"
+    id = "dev.fnc314.gradle.plugins.version-catalogs-builder.settings"
+    implementationClass = "dev.fnc314.gradle.plugins.versioncatalogsbuilder.settings.VersionCatalogsBuilderGradleSettingsPlugin"
     tags = listOf("gradle.settings", "settings.plugin", "version-catalogs-builder", "catalogs")
     description = "Settings convention plugin orchestrating workspace root discovery, catalog loading, and tool build inclusion"
-    displayName = "version-catalogs-builder-gradle-settings-plugin"
+    displayName = "gradle-version-catalogs-builder"
     compatibility {
       features {
         configurationCache = true

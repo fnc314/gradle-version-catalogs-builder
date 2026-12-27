@@ -1,6 +1,6 @@
 # Sample: Basic Multi-Catalog
 
-This sample demonstrates how to configure and resolve multiple version catalogs using `version-catalogs-builder-gradle-settings-plugin`:
+This sample demonstrates how to configure and resolve multiple version catalogs using `gradle-version-catalogs-builder`:
 - **Convention syntax**: `catalog("libs")` resolves automatically to `gradle/libs.versions.toml`.
 - **Derived name syntax**: `catalog("gradle/network-tools.versions.toml")` derives catalog accessor `networkTools`.
 - **Explicit path syntax**: `catalog("tools", "gradle/tools.versions.toml")` resolves to a customized catalog file.

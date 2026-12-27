@@ -6,8 +6,8 @@
   )
 ]
 
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.defaultConfigs
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.kotlinVersion
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.defaultConfigs
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.kotlinVersion
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.InternalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
@@ -28,7 +28,7 @@ plugins {
 }
 
 version = libs.versions.project.get()
-group = "dev.fnc314.gradle.plugins.settings"
+group = "dev.fnc314.gradle.plugins"
 
 kotlin {
   explicitApi()

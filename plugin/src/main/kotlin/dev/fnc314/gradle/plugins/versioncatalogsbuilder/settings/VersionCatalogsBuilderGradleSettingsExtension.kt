@@ -1,6 +1,6 @@
 @file:Suppress("UnstableApiUsage")
 
-package dev.fnc314.gradle.plugins.settings.versioncatalogsbuildergradlesettingsplugin
+package dev.fnc314.gradle.plugins.versioncatalogsbuilder.settings
 
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.model.ObjectFactory

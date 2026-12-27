@@ -1,4 +1,4 @@
-# Module version-catalogs-builder-gradle-settings-plugin
+# Module gradle-version-catalogs-builder
 
 ## About
 
@@ -17,7 +17,7 @@ The plugin is applied in `settings.gradle[.kts]`:
 
 ```kotlin
 plugins {
-    id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin") version "3.2.0"
+    id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "3.2.0"
 }
 ```
 
@@ -25,7 +25,7 @@ Or via a Version Catalog (`libs.versions.toml`):
 
 ```toml
 [plugins]
-version-catalogs-builder = { id = "dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin", version = "3.2.0" }
+version-catalogs-builder = { id = "dev.fnc314.gradle.plugins.version-catalogs-builder.settings", version = "3.2.0" }
 ```
 
 ```kotlin
@@ -43,7 +43,7 @@ Configure the plugin in `settings.gradle[.kts]` via the `versionCatalogsBuilder`
 // settings.gradle.kts
 versionCatalogsBuilder {
     // Optional override. By default, auto-resolved via:
-    // 1. dev.fnc314.version-catalogs-builder.root in gradle.properties
+    // 1. dev.fnc314.gradle.plugins.version-catalogs-builder.root in gradle.properties
     // 2. VERSION_CATALOGS_BUILDER_ROOT environment variable
     // 3. WORKSPACE_ROOT environment variable
     // 4. Upwards filesystem traversal for gradle/wrapper/gradle-wrapper.properties or .git
@@ -65,16 +65,16 @@ versionCatalogsBuilder {
 
 ## Configuration & Environment Variables
 
-- `dev.fnc314.version-catalogs-builder.root`: Gradle property for workspace root path override.
-- `dev.fnc314.version-catalogs-builder.default-catalog-name`: Gradle property for default catalog name override.
+- `dev.fnc314.gradle.plugins.version-catalogs-builder.root`: Gradle property for workspace root path override.
+- `dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name`: Gradle property for default catalog name override.
 - `VERSION_CATALOGS_BUILDER_ROOT`: Dedicated path override for standalone extraction, isolated tool builds, and custom project root targets.
 - `VERSION_CATALOGS_BUILDER_DEFAULT_CATALOG_NAME`: Environment variable override for the default catalog name.
 - `WORKSPACE_ROOT`: Standard continuous integration and monorepo workspace path override.
 
 ## Source
 
-The source code is available on [GitHub](https://github.com/fnc314/version-catalogs-builder-gradle-settings-plugin).
+The source code is available on [GitHub](https://github.com/fnc314/gradle-version-catalogs-builder).
 
-# Package dev.fnc314.gradle.plugins.settings.versioncatalogsbuildergradlesettingsplugin
+# Package dev.fnc314.gradle.plugins.versioncatalogsbuilder.settings
 
 Settings convention plugin for multi-project Gradle builds and version catalog builder orchestration.

@@ -1,9 +1,9 @@
-package dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.projectplugins.dokka
+package dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.projectplugins.dokka
 
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.dokkaDocsDirectory
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.dokkaDocsIntermediateDirectory
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.kotlinVersion
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.libs
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.dokkaDocsDirectory
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.dokkaDocsIntermediateDirectory
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.kotlinVersion
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.tasks.Sync

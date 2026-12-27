@@ -1,4 +1,4 @@
-package dev.fnc314.gradle.plugins.settings.versioncatalogsbuildergradlesettingsplugin
+package dev.fnc314.gradle.plugins.versioncatalogsbuilder.settings
 
 import org.gradle.api.Plugin
 import org.gradle.api.initialization.Settings
@@ -110,10 +110,10 @@ public abstract class VersionCatalogsBuilderGradleSettingsPlugin @Inject constru
   }
 
   private fun resolveDefaultCatalogName(settings: Settings): String {
-    // 1. Gradle property override: dev.fnc314.version-catalogs-builder.default-catalog-name
+    // 1. Gradle property override: dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name
     val extraProperties = (settings as? ExtensionAware)?.extensions?.findByType(ExtraPropertiesExtension::class.java)
-    if (extraProperties != null && extraProperties.has("dev.fnc314.version-catalogs-builder.default-catalog-name")) {
-      val propVal = extraProperties.get("dev.fnc314.version-catalogs-builder.default-catalog-name")?.toString()?.trim()
+    if (extraProperties != null && extraProperties.has("dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name")) {
+      val propVal = extraProperties.get("dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name")?.toString()?.trim()
       if (!propVal.isNullOrEmpty()) {
         return propVal
       }
@@ -132,10 +132,10 @@ public abstract class VersionCatalogsBuilderGradleSettingsPlugin @Inject constru
   }
 
   private fun resolveRoot(settings: Settings): File {
-    // 1. Gradle property override: dev.fnc314.version-catalogs-builder.root
+    // 1. Gradle property override: dev.fnc314.gradle.plugins.version-catalogs-builder.root
     val extraProperties = (settings as? ExtensionAware)?.extensions?.findByType(ExtraPropertiesExtension::class.java)
-    if (extraProperties != null && extraProperties.has("dev.fnc314.version-catalogs-builder.root")) {
-      val propPath = extraProperties.get("dev.fnc314.version-catalogs-builder.root")?.toString()?.trim()
+    if (extraProperties != null && extraProperties.has("dev.fnc314.gradle.plugins.version-catalogs-builder.root")) {
+      val propPath = extraProperties.get("dev.fnc314.gradle.plugins.version-catalogs-builder.root")?.toString()?.trim()
       if (!propPath.isNullOrEmpty()) {
         val propFile = File(propPath)
         if (propFile.exists()) {

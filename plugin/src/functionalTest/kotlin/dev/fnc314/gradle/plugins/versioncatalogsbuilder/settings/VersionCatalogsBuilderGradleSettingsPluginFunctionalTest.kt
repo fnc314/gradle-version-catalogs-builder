@@ -1,4 +1,4 @@
-package dev.fnc314.gradle.plugins.settings.versioncatalogsbuildergradlesettingsplugin
+package dev.fnc314.gradle.plugins.versioncatalogsbuilder.settings
 
 import org.gradle.testkit.runner.GradleRunner
 import java.io.File
@@ -20,7 +20,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     settingsFile.writeText(
       """
       plugins {
-        id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin")
+        id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings")
       }
       versionCatalogsBuilder {
         catalog("libs")
@@ -76,7 +76,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     settingsFile.writeText(
       """
       plugins {
-        id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin")
+        id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings")
       }
       versionCatalogsBuilder {
         // Pointing 'libs' to a conflicting custom file when local libs.versions.toml exists
@@ -125,7 +125,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     settingsFile.writeText(
       """
       plugins {
-        id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin")
+        id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings")
       }
       versionCatalogsBuilder {
         // First declaration
@@ -181,7 +181,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     settingsFile.writeText(
       """
       plugins {
-        id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin")
+        id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings")
       }
       versionCatalogsBuilder {
         // Single argument catalog(from) deriving accessor name "networkTools"
@@ -222,7 +222,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
 
     // Define custom default catalog name via gradle.properties
     File(projectDir, "gradle.properties").writeText("""
-      dev.fnc314.version-catalogs-builder.default-catalog-name=myLibs
+      dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name=myLibs
     """.trimIndent())
 
     val gradleDir = File(projectDir, "gradle").apply { mkdirs() }
@@ -239,7 +239,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     settingsFile.writeText(
       """
       plugins {
-        id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin")
+        id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings")
       }
       versionCatalogsBuilder {
         // Because default catalog name is overridden to myLibs, catalog("myLibs", "gradle/my-custom.versions.toml")

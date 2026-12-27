@@ -37,7 +37,7 @@ public enum class SampleType(public val slug: String, public val displayName: St
 
 /**
  * Generator engine creating runnable sample Gradle projects demonstrating canonical use cases
- * of `version-catalogs-builder-gradle-settings-plugin`.
+ * of `gradle-version-catalogs-builder`.
  */
 public object SampleProjectGenerator {
 
@@ -66,7 +66,7 @@ public object SampleProjectGenerator {
     File(dest, "settings.gradle.kts").writeText(
       """
       plugins {
-        id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin") version "$pluginVersion"
+        id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "$pluginVersion"
       }
 
       versionCatalogsBuilder {
@@ -158,7 +158,7 @@ public object SampleProjectGenerator {
       """
       # Sample: Basic Multi-Catalog
 
-      This sample demonstrates how to configure and resolve multiple version catalogs using `version-catalogs-builder-gradle-settings-plugin`:
+      This sample demonstrates how to configure and resolve multiple version catalogs using `gradle-version-catalogs-builder`:
       - **Convention syntax**: `catalog("libs")` resolves automatically to `gradle/libs.versions.toml`.
       - **Explicit path syntax**: `catalog("tools", "gradle/tools.versions.toml")` resolves to a customized catalog file.
 
@@ -192,7 +192,7 @@ public object SampleProjectGenerator {
     File(dest, "settings.gradle.kts").writeText(
       """
       plugins {
-        id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin") version "$pluginVersion"
+        id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "$pluginVersion"
       }
 
       versionCatalogsBuilder {
@@ -332,7 +332,7 @@ public object SampleProjectGenerator {
     File(apiDir, "settings.gradle.kts").writeText(
       """
       plugins {
-        id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin") version "$pluginVersion"
+        id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "$pluginVersion"
       }
 
       versionCatalogsBuilder {
@@ -360,7 +360,7 @@ public object SampleProjectGenerator {
     File(workerDir, "settings.gradle.kts").writeText(
       """
       plugins {
-        id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin") version "$pluginVersion"
+        id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "$pluginVersion"
       }
 
       versionCatalogsBuilder {

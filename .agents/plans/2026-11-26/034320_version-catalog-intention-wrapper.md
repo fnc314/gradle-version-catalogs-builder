@@ -2,7 +2,7 @@
 
 **Status:** Completed  
 **Date:** 2026-11-26  
-**Target:** `version-catalogs-builder-gradle-settings-plugin`  
+**Target:** `gradle-version-catalogs-builder`  
 **Harness:** Antigravity  
 **Model:** gemini-3.8-flash  
 **Session:** `0118b492-57db-4b37-8fe5-8e5e5e554a4e`  
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Goals
 
-Enhance version catalog registration in `version-catalogs-builder-gradle-settings-plugin` with four core capabilities:
+Enhance version catalog registration in `gradle-version-catalogs-builder` with four core capabilities:
 1. **Encapsulated `internal` `VersionCatalogIntention` Helper:**
    - Define `VersionCatalogIntention` as `internal` (since it is an internal implementation model that does not leak into external consuming builds), but fully KDoc-documented:
      ```kotlin
@@ -43,12 +43,12 @@ Enhance version catalog registration in `version-catalogs-builder-gradle-setting
 4. **Gradle Properties & Environment Configuration Hierarchy:**
    - Support configuring default catalog name and root override via `gradle.properties` as well as environment variables:
      - Default Catalog Name:
-       1. `settings.providers.gradleProperty("dev.fnc314.version-catalogs-builder.default-catalog-name")`
+       1. `settings.providers.gradleProperty("dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name")`
        2. `System.getenv("VERSION_CATALOGS_BUILDER_DEFAULT_CATALOG_NAME")`
        3. `settings.dependencyResolutionManagement.defaultLibrariesExtensionName`
        4. Fallback to `"libs"`
      - Project Root Override:
-       1. `settings.providers.gradleProperty("dev.fnc314.version-catalogs-builder.root")`
+       1. `settings.providers.gradleProperty("dev.fnc314.gradle.plugins.version-catalogs-builder.root")`
        2. `System.getenv("VERSION_CATALOGS_BUILDER_ROOT")`
        3. `System.getenv("WORKSPACE_ROOT")`
        4. Upwards filesystem traversal for `gradle-wrapper.properties` or `.git`
@@ -121,7 +121,7 @@ internal class VersionCatalogIntention(
 - Create `internal class VersionCatalogIntention` with member functions `report()`, member `infix fun replacedBy(...)`, encapsulated `toResolvedFile(...)`, and top-level `internal val Any.derivedCatalogName: String`.
 - Complete file:
   ```kotlin
-  package dev.fnc314.gradle.plugins.settings.versioncatalogsbuildergradlesettingsplugin
+  package dev.fnc314.gradle.plugins.versioncatalogsbuilder.settings
 
   import java.io.File
   import java.io.Serializable
@@ -326,7 +326,7 @@ internal class VersionCatalogIntention(
   ```kotlin
   private fun resolveDefaultCatalogName(settings: Settings): String {
     // 1. gradle.properties override
-    settings.providers.gradleProperty("dev.fnc314.version-catalogs-builder.default-catalog-name").orNull
+    settings.providers.gradleProperty("dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name").orNull
       ?.takeIf { it.isNotBlank() }
       ?.let { return it }
 
@@ -343,7 +343,7 @@ internal class VersionCatalogIntention(
   ```kotlin
   private fun resolveRoot(settings: Settings): File {
     // 1. gradle.properties override
-    settings.providers.gradleProperty("dev.fnc314.version-catalogs-builder.root").orNull
+    settings.providers.gradleProperty("dev.fnc314.gradle.plugins.version-catalogs-builder.root").orNull
       ?.let { File(it) }?.takeIf { it.exists() }?.let { return it }
 
     // 2. Specific plugin root override
@@ -424,7 +424,7 @@ internal class VersionCatalogIntention(
 
 - [ ] `./gradlew check` passes with all tests.
 - [ ] Add functional test for single-argument `catalog("custom/network-tools.versions.toml")` confirming derived name `networkTools`.
-- [ ] Add test verifying `dev.fnc314.version-catalogs-builder.default-catalog-name` and `VERSION_CATALOGS_BUILDER_DEFAULT_CATALOG_NAME`.
+- [ ] Add test verifying `dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name` and `VERSION_CATALOGS_BUILDER_DEFAULT_CATALOG_NAME`.
 - [ ] Add test for `replacedBy` verifying output formatting.
 - [ ] Run `:dokkaCapture` and `:dokkaVersion` to update documentation.
 - [ ] Ensure 2-space indentation, strict KDocs, and braces on all `if/else` statements.

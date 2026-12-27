@@ -1,7 +1,10 @@
 #!/usr/bin/env zsh
 #MISE description="Bump version across project metadata, sample builds, and documentation, create git tag (version/X.Y.Z), and push by default"
 #MISE alias="release"
-#USAGE arg "[version]" help="Semantic version to release (e.g. 3.0.0)"
+#USAGE arg "[version]" help="Semantic version (e.g. 4.0.0) or bump level (patch, minor, major)"
+#USAGE flag "--patch" help="Bump patch version (X.Y.(Z+1))"
+#USAGE flag "--minor" help="Bump minor version (X.(Y+1).0)"
+#USAGE flag "--major" help="Bump major version ((X+1).0.0)"
 #USAGE flag "-n --no-push" help="Skip push, creating commit and tag locally only"
 #USAGE flag "--suppress-auto-push" help="Alias to skip push, creating commit and tag locally only"
 #USAGE flag "--commit-only" help="Alias to skip push, creating commit and tag locally only"
@@ -30,7 +33,17 @@ SAMPLE_SETTINGS_FILES=(
 )
 
 VERSION=""
+BUMP_KIND=""
 NO_PUSH=false
+
+set_bump_kind() {
+  local kind="$1"
+  if [[ -n "$VERSION" || ( -n "$BUMP_KIND" && "$BUMP_KIND" != "$kind" ) ]]; then
+    print -r -- "❌ Error: Conflicting version/bump arguments provided." >&2
+    exit 1
+  fi
+  BUMP_KIND="$kind"
+}
 
 for arg in "$@"; do
   case "$arg" in
@@ -40,12 +53,30 @@ for arg in "$@"; do
     -p|--push)
       # Retained for backwards compatibility; push is now the default
       ;;
+    --patch)
+      set_bump_kind "patch"
+      ;;
+    --minor)
+      set_bump_kind "minor"
+      ;;
+    --major)
+      set_bump_kind "major"
+      ;;
     -*)
       ;;
     *)
-      if [[ -z "$VERSION" ]]; then
-        VERSION="$arg"
-      fi
+      case "${arg:l}" in
+        patch|minor|major)
+          set_bump_kind "${arg:l}"
+          ;;
+        *)
+          if [[ -n "$BUMP_KIND" || ( -n "$VERSION" && "$VERSION" != "$arg" ) ]]; then
+            print -r -- "❌ Error: Conflicting version/bump arguments provided." >&2
+            exit 1
+          fi
+          VERSION="$arg"
+          ;;
+      esac
       ;;
   esac
 done
@@ -53,17 +84,48 @@ done
 CURRENT_TOML_VERSION=$(sed -n -E 's/^[[:space:]]*project[[:space:]]*=[[:space:]]*"([^"]+)"/\1/p' "$TOML_FILE" | head -n1)
 LATEST_GIT_TAG=$(git tag -l "version/*" | tr -s '[:space:]' '\n' | sort -V | tail -n1 | sed 's|^version/||')
 
-if [[ -z "$VERSION" ]]; then
-  if [[ -n "$LATEST_GIT_TAG" ]] && git rev-parse "version/$LATEST_GIT_TAG" >/dev/null 2>&1; then
-    # Default to latest git tag if it exists locally, or prompt
-    echo "Current libs.versions.toml version: ${CURRENT_TOML_VERSION:-None}"
-    echo "Current highest git tag: ${LATEST_GIT_TAG:-None}"
-    read -r "VERSION?Enter version to release or push (default: ${LATEST_GIT_TAG}): "
-    VERSION="${VERSION:-$LATEST_GIT_TAG}"
+BASE_VERSION="${CURRENT_TOML_VERSION:-$LATEST_GIT_TAG}"
+NEXT_PATCH=""
+NEXT_MINOR=""
+NEXT_MAJOR=""
+if [[ "$BASE_VERSION" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+  BASE_MAJOR="${match[1]}"
+  BASE_MINOR="${match[2]}"
+  BASE_PATCH="${match[3]}"
+  NEXT_PATCH="${BASE_MAJOR}.${BASE_MINOR}.$((BASE_PATCH + 1))"
+  NEXT_MINOR="${BASE_MAJOR}.$((BASE_MINOR + 1)).0"
+  NEXT_MAJOR="$((BASE_MAJOR + 1)).0.0"
+fi
+
+if [[ -n "$BUMP_KIND" ]]; then
+  if [[ -z "$NEXT_PATCH" ]]; then
+    print -r -- "❌ Error: Cannot compute '$BUMP_KIND' bump because base version '${BASE_VERSION:-None}' is not a valid X.Y.Z version." >&2
+    exit 1
+  fi
+  case "$BUMP_KIND" in
+    patch) VERSION="$NEXT_PATCH" ;;
+    minor) VERSION="$NEXT_MINOR" ;;
+    major) VERSION="$NEXT_MAJOR" ;;
+  esac
+elif [[ -z "$VERSION" ]]; then
+  print -r -- "Current libs.versions.toml version: ${CURRENT_TOML_VERSION:-None}"
+  print -r -- "Current highest git tag: ${LATEST_GIT_TAG:-None}"
+  if [[ -n "$NEXT_PATCH" ]]; then
+    print -r -- "Select release version:"
+    print -r -- "  1) patch  ($NEXT_PATCH)"
+    print -r -- "  2) minor  ($NEXT_MINOR)"
+    print -r -- "  3) major  ($NEXT_MAJOR)"
+    print -r -- "  4) custom (enter X.Y.Z)"
+    read -r "CHOICE?Choice [1-4, patch/minor/major, or X.Y.Z]: "
+    case "${CHOICE:l}" in
+      1|patch) VERSION="$NEXT_PATCH" ;;
+      2|minor) VERSION="$NEXT_MINOR" ;;
+      3|major) VERSION="$NEXT_MAJOR" ;;
+      4|custom) read -r "VERSION?Enter new version to release (e.g. $NEXT_PATCH): " ;;
+      *) VERSION="$CHOICE" ;;
+    esac
   else
-    echo "Current libs.versions.toml version: ${CURRENT_TOML_VERSION:-None}"
-    echo "Current highest git tag: ${LATEST_GIT_TAG:-None}"
-    read -r "VERSION?Enter new version to release (e.g. 3.0.0): "
+    read -r "VERSION?Enter new version to release (e.g. 4.0.0): "
   fi
 fi
 

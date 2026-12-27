@@ -1,9 +1,9 @@
-package dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.projectplugins.dokka
+package dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.projectplugins.dokka
 
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.dokkaDocsDirectory
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.dokkaDocsIntermediateDirectory
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.kotlinVersion
-import dev.fnc314.gradle.settings.plugin.projectcollectionsgradlesettingsplugin.buildlogic.projectextensions.libs
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.dokkaDocsDirectory
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.dokkaDocsIntermediateDirectory
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.kotlinVersion
+import dev.fnc314.gradle.plugins.versioncatalogsbuilder.buildlogic.buildlogic.projectextensions.libs
 import org.gradle.kotlin.dsl.*
 import org.jetbrains.dokka.gradle.engine.parameters.KotlinPlatform
 import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
@@ -85,15 +85,15 @@ dokka {
       customStyleSheets.from(
         layout.settingsDirectory.files("theme.css", "dokka-theme.css")
       )
-      homepageLink.value("https://www.fnc314.dev/${project.name}/")
+      homepageLink.value("https://${project.name}.fnc314.dev/")
       footerMessage.value(
         provider {
           buildString {
             append("(C) <a href=\"https://www.fnc314.dev\" target=\"_blank\">fnc314</a>")
             append(" | ")
-            append("<a href=\"https://www.fnc314.dev/${project.name}/dokka\" target=\"_blank\">dokka</a>")
+            append("<a href=\"https://${project.name}.fnc314.dev/dokka\" target=\"_blank\">dokka</a>")
             append(" | ")
-            append("<a href=\"https://www.fnc314.dev/${project.name}/javadoc\" target=\"_blank\">javadoc</a>")
+            append("<a href=\"https://${project.name}.fnc314.dev/javadoc\" target=\"_blank\">javadoc</a>")
             append(" | ")
             append(project.version)
           }

@@ -1,6 +1,6 @@
 # Agent Guidelines: Version Catalogs Builder Gradle Settings Plugin
 
-This repository provides `version-catalogs-builder-gradle-settings-plugin`, a Gradle Settings convention plugin dedicated strictly to building and registering Gradle version catalogs.
+This repository provides `gradle-version-catalogs-builder`, a Gradle Settings convention plugin dedicated strictly to building and registering Gradle version catalogs.
 
 ---
 

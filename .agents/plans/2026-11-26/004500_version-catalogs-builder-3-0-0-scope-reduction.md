@@ -2,7 +2,7 @@
 
 **Status:** Completed  
 **Date:** 2026-11-26  
-**Target:** `version-catalogs-builder-gradle-settings-plugin` (repository-wide)  
+**Target:** `gradle-version-catalogs-builder` (repository-wide)  
 **Harness:** Antigravity  
 **Model:** Gemini 3.8 Flash  
 **Session:** `0118b492-57db-4b37-8fe5-8e5e5e554a4e`  
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Goals
 
-This project (`version-catalogs-builder-gradle-settings-plugin`) grew beyond its original scope by managing repository handlers, enabling Gradle feature previews, and registering included tool builds. 
+This project (`gradle-version-catalogs-builder`) grew beyond its original scope by managing repository handlers, enabling Gradle feature previews, and registering included tool builds. 
 
 For the **3.0.0** major release:
 1. **Scope Refocus:** The plugin will **ONLY build and register version catalogs**. All out-of-scope behaviors are eliminated:

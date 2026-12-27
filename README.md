@@ -2,20 +2,20 @@
 
 Convention settings plugin for multi-project Gradle builds and version catalog builder orchestration.
 
-[![CI](https://github.com/fnc314/version-catalogs-builder-gradle-settings-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/fnc314/version-catalogs-builder-gradle-settings-plugin/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.2.0-blue.svg)](https://github.com/fnc314/version-catalogs-builder-gradle-settings-plugin/releases)
+[![CI](https://github.com/fnc314/gradle-version-catalogs-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/fnc314/gradle-version-catalogs-builder/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-3.2.0-blue.svg)](https://github.com/fnc314/gradle-version-catalogs-builder/releases)
 
 ## Overview
 
 When designing multi-project Gradle architectures, monorepos, or isolated composite builds, sub-builds often need access to centralized version catalogs (`libs`, `tools`, `local`). 
 
-The `version-catalogs-builder-gradle-settings-plugin` focuses strictly on **one single responsibility**: discovering your workspace root and registering version catalogs into Gradle's `dependencyResolutionManagement`.
+The `gradle-version-catalogs-builder` focuses strictly on **one single responsibility**: discovering your workspace root and registering version catalogs into Gradle's `dependencyResolutionManagement`.
 
 It deliberately does **NOT** configure repository handlers, enable feature previews, or register included builds.
 
 ### Key Capabilities
 
-1. **Automatic Root Discovery**: Discovers the workspace root by looking for `gradle/wrapper/gradle-wrapper.properties` or `.git`, with `gradle.properties` (`dev.fnc314.version-catalogs-builder.root`) and environment variable fallbacks (`VERSION_CATALOGS_BUILDER_ROOT`, `WORKSPACE_ROOT`).
+1. **Automatic Root Discovery**: Discovers the workspace root by looking for `gradle/wrapper/gradle-wrapper.properties` or `.git`, with `gradle.properties` (`dev.fnc314.gradle.plugins.version-catalogs-builder.root`) and environment variable fallbacks (`VERSION_CATALOGS_BUILDER_ROOT`, `WORKSPACE_ROOT`).
 2. **Declarative Version Catalog Registration**:
    - Convention by name: `catalog("libs")` (defaults to `gradle/libs.versions.toml`).
    - Derived name from file notation: `catalog("gradle/network-tools.versions.toml")` (automatically registers accessor `networkTools`).
@@ -30,7 +30,7 @@ In your `settings.gradle.kts`:
 
 ```kotlin
 plugins {
-    id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin") version "3.2.0"
+    id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings") version "3.2.0"
 }
 ```
 
@@ -39,7 +39,7 @@ Or declare it in your `settings.gradle.kts` using a version catalog:
 ```toml
 # gradle/libs.versions.toml
 [plugins]
-version-catalogs-builder = { id = "dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin", version = "3.2.0" }
+version-catalogs-builder = { id = "dev.fnc314.gradle.plugins.version-catalogs-builder.settings", version = "3.2.0" }
 ```
 
 ## Samples
@@ -54,7 +54,7 @@ version-catalogs-builder = { id = "dev.fnc314.gradle.plugins.settings.version-ca
 // settings.gradle.kts
 versionCatalogsBuilder {
     // Optional workspace root override. By default, auto-resolved via:
-    // 1. dev.fnc314.version-catalogs-builder.root in gradle.properties
+    // 1. dev.fnc314.gradle.plugins.version-catalogs-builder.root in gradle.properties
     // 2. VERSION_CATALOGS_BUILDER_ROOT environment variable
     // 3. WORKSPACE_ROOT environment variable
     // 4. Upwards filesystem traversal for gradle/wrapper/gradle-wrapper.properties or .git
@@ -78,8 +78,8 @@ versionCatalogsBuilder {
 
 ### Gradle Properties (`gradle.properties`)
 
-- `dev.fnc314.version-catalogs-builder.root`: Explicit root path override.
-- `dev.fnc314.version-catalogs-builder.default-catalog-name`: Overrides default catalog name used for conflict detection with `gradle/libs.versions.toml` (defaults to `dependencyResolutionManagement.defaultLibrariesExtensionName` or `"libs"`).
+- `dev.fnc314.gradle.plugins.version-catalogs-builder.root`: Explicit root path override.
+- `dev.fnc314.gradle.plugins.version-catalogs-builder.default-catalog-name`: Overrides default catalog name used for conflict detection with `gradle/libs.versions.toml` (defaults to `dependencyResolutionManagement.defaultLibrariesExtensionName` or `"libs"`).
 
 ### Environment Variables
 

@@ -1,4 +1,4 @@
-package dev.fnc314.gradle.plugins.settings.versioncatalogsbuildergradlesettingsplugin
+package dev.fnc314.gradle.plugins.versioncatalogsbuilder.settings
 
 import org.gradle.testkit.runner.GradleRunner
 import java.io.File
@@ -20,7 +20,7 @@ class SamplesExecutionFunctionalTest {
 
     val settingsFile = File(testDir, "settings.gradle.kts")
     val content = settingsFile.readText()
-    val modified = content.replace(Regex("""id\("dev\.fnc314\.gradle\.plugins\.settings\.version-catalogs-builder-gradle-settings-plugin"\) version ".*""""), """id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin")""")
+    val modified = content.replace(Regex("""id\("dev\.fnc314\.gradle\.plugins\.settings\.gradle-version-catalogs-builder"\) version ".*""""), """id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings")""")
     settingsFile.writeText(modified)
 
     val result = GradleRunner.create()
@@ -49,7 +49,7 @@ class SamplesExecutionFunctionalTest {
     val settingsFile = File(testDir, "settings.gradle.kts")
     val content = settingsFile.readText()
     // Replace plugin version with current classpath plugin
-    val modified = content.replace(Regex("""id\("dev\.fnc314\.gradle\.plugins\.settings\.version-catalogs-builder-gradle-settings-plugin"\) version ".*""""), """id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin")""")
+    val modified = content.replace(Regex("""id\("dev\.fnc314\.gradle\.plugins\.settings\.gradle-version-catalogs-builder"\) version ".*""""), """id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings")""")
     settingsFile.writeText(modified)
 
     val result = GradleRunner.create()
@@ -77,7 +77,7 @@ class SamplesExecutionFunctionalTest {
     val apiDir = File(testDir, "packages/service-api")
     val settingsFile = File(apiDir, "settings.gradle.kts")
     val content = settingsFile.readText()
-    val modified = content.replace(Regex("""id\("dev\.fnc314\.gradle\.plugins\.settings\.version-catalogs-builder-gradle-settings-plugin"\) version ".*""""), """id("dev.fnc314.gradle.plugins.settings.version-catalogs-builder-gradle-settings-plugin")""")
+    val modified = content.replace(Regex("""id\("dev\.fnc314\.gradle\.plugins\.settings\.gradle-version-catalogs-builder"\) version ".*""""), """id("dev.fnc314.gradle.plugins.version-catalogs-builder.settings")""")
     settingsFile.writeText(modified)
 
     val result = GradleRunner.create()

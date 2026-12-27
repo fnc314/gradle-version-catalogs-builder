@@ -1,4 +1,4 @@
-package dev.fnc314.gradle.plugins.settings.versioncatalogsbuildergradlesettingsplugin
+package dev.fnc314.gradle.plugins.versioncatalogsbuilder.settings
 
 /**
  * DSL marker annotation for Gradle Settings version catalog builder configuration.
