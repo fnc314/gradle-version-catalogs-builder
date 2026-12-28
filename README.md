@@ -87,6 +87,20 @@ versionCatalogsBuilder {
 - `VERSION_CATALOGS_BUILDER_DEFAULT_CATALOG_NAME`: Environment variable override for the default catalog name.
 - `WORKSPACE_ROOT`: Standard continuous integration or monorepo workspace path override.
 
+## Mise & Gradle Tasks
+
+- `./gradlew check` — Runs unit tests, functional tests, and plugin validation.
+- `./gradlew publishPlugins` — Publishes the plugin to the Gradle Plugin Portal.
+- `mise run generate:docs` — Regenerates `docs/index.html` from `README.md`.
+- `mise run release --minor` — Generates `CHANGELOG.md`, updates `docs/index.html`, bumps versions, tags, and pushes.
+
+## Changelog
+
+<div class="changelog-list">
+<!-- CHANGELOG:START -->
+<!-- CHANGELOG:END -->
+</div>
+
 ## License
 
 MIT
