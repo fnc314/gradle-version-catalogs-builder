@@ -195,8 +195,9 @@ done
 
 # Generate the GitHub Pages landing page from the README
 mise run generate:docs
+python3 scripts/generate_changelog.py --next-version "$VERSION" --html-target "$DOCS_INDEX"
 
-git add "$TOML_FILE" "$PROPERTIES_FILE" "$BUILD_LOGIC_PROPERTIES" "$MISE_FILE" "$README_FILE" "$DOKKA_FILE" "$DOCS_INDEX" "${SAMPLE_SETTINGS_FILES[@]}"
+git add "$TOML_FILE" "$PROPERTIES_FILE" "$BUILD_LOGIC_PROPERTIES" "$MISE_FILE" "$README_FILE" "$DOKKA_FILE" "$DOCS_INDEX" "CHANGELOG.md" "${SAMPLE_SETTINGS_FILES[@]}"
 if ! git diff --cached --quiet; then
   git commit -m "chore(release): bump version to $VERSION" --trailer "Co-authored-by: Junie <junie@jetbrains.com>"
   echo "✓ Committed version $VERSION bump across project files."

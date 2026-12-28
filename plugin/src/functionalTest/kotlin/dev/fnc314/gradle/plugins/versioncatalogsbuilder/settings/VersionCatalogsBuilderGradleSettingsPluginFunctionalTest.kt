@@ -6,6 +6,13 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
+  private fun cleanEnv(): Map<String, String> =
+    System.getenv().filterKeys {
+      it != "WORKSPACE_ROOT" &&
+        it != "VERSION_CATALOGS_BUILDER_ROOT" &&
+        it != "VERSION_CATALOGS_BUILDER_DEFAULT_CATALOG_NAME"
+    }
+
   @Test
   fun testApplyPluginInSettings() {
     val projectDir = File("build/functionalTestProject").apply {
@@ -39,6 +46,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     """.trimIndent())
 
     val result = GradleRunner.create()
+      .withEnvironment(cleanEnv())
       .withProjectDir(projectDir)
       .withPluginClasspath()
       .withArguments("testTask", "-q")
@@ -92,6 +100,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     """.trimIndent())
 
     val result = GradleRunner.create()
+      .withEnvironment(cleanEnv())
       .withProjectDir(projectDir)
       .withPluginClasspath()
       .withArguments("testTask")
@@ -147,6 +156,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     """.trimIndent())
 
     val result = GradleRunner.create()
+      .withEnvironment(cleanEnv())
       .withProjectDir(projectDir)
       .withPluginClasspath()
       .withArguments("testTask", "-i")
@@ -201,6 +211,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     """.trimIndent())
 
     val result = GradleRunner.create()
+      .withEnvironment(cleanEnv())
       .withProjectDir(projectDir)
       .withPluginClasspath()
       .withArguments("testTask", "-q")
@@ -261,6 +272,7 @@ class VersionCatalogsBuilderGradleSettingsPluginFunctionalTest {
     """.trimIndent())
 
     val result = GradleRunner.create()
+      .withEnvironment(cleanEnv())
       .withProjectDir(projectDir)
       .withPluginClasspath()
       .withArguments("testTask", "-q")

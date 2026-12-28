@@ -266,6 +266,123 @@ Environment variable override for the default catalog name.</li>
 <li><code>WORKSPACE_ROOT</code>: Standard continuous integration or
 monorepo workspace path override.</li>
 </ul>
+<h2 id="tasks">Mise &amp; Gradle Tasks</h2>
+<ul>
+<li><code>./gradlew check</code> — Runs unit tests, functional tests, and plugin validation.</li>
+<li><code>./gradlew publishPlugins</code> — Publishes the plugin to the Gradle Plugin Portal.</li>
+<li><code>mise run generate:docs</code> — Regenerates <code>docs/index.html</code> from <code>README.md</code>.</li>
+<li><code>mise run release --minor</code> — Generates <code>CHANGELOG.md</code>, updates <code>docs/index.html</code>, bumps versions, tags, and pushes.</li>
+</ul>
+<h2 id="changelog">Changelog</h2>
+<div class="changelog-list">
+<!-- CHANGELOG:START -->
+        <article class="changelog-release">
+          <h3>version/4.0.2 (2026-12-27)</h3>
+          <ul>
+          <li>chore(gradle): upgrade Gradle wrapper to 9.9.4</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/4.0.1 (2026-12-27)</h3>
+          <ul>
+          <li>chore(deps): update kotlin, dokka, and dependency-analysis plugin</li>
+          <li>docs: update Pages CNAME to gradle-version-catalogs-builder.fnc314.dev</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/4.0.0 (2026-12-26)</h3>
+          <ul>
+          <li>refactor!: unify namespace to dev.fnc314.gradle.plugins and gradle-version-catalogs-builder</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/3.2.0 (2026-12-18)</h3>
+          <ul>
+          <li>chore(release): bump version to 3.2.0</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/3.1.3 (2026-12-01)</h3>
+          <ul>
+          <li>fix(build): target JVM 17 for Gradle Plugin Portal compatibility</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/3.1.2 (2026-11-27)</h3>
+          <ul>
+          <li>docs: align Dokka and project styling for 3.1.2</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/3.1.1 (2026-11-27)</h3>
+          <ul>
+          <li>Prepare 3.1.1 and add multi-project sample</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/3.1.0 (2026-11-26)</h3>
+          <ul>
+          <li>docs: synchronize README, dokka, and sample docs with catalog(from) and properties support</li>
+          <li>refactor(plugin): defer intention file resolution and format report with projectRoot and resolved</li>
+          <li>feat(plugin): encapsulate catalog intentions with name derivation and properties support</li>
+          <li>feat(plugin): back catalogs by MapProperty and report overwrites with Problems API</li>
+          <li>fix(plugin): fail fast on misaligned libs catalog conflict</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/3.0.0 (2026-11-26)</h3>
+          <ul>
+          <li>chore(mise): support two-phase release push path after --no-push</li>
+          <li>feat!: refocus plugin to version catalogs only and modernize dsl</li>
+          <li>docs: reference and link adoption in ai-job-tracker</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/2.1.0 (2026-11-25)</h3>
+          <ul>
+          <li>2.1.0</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/2.0.3 (2026-11-25)</h3>
+          <ul>
+          <li>2.0.3</li>
+          <li>fix(resolveRoot): support VERSION_CATALOGS_BUILDER_ROOT and preserve traversed current directory</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/2.0.2 (2026-11-25)</h3>
+          <ul>
+          <li>2.0.2</li>
+          <li>docs: enrich Dokka module index with complete usage examples from README</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/2.0.1 (2026-11-25)</h3>
+          <ul>
+          <li>2.0.1</li>
+          <li>docs: add full KDoc and enforce explicitApi with updated Dokka documentation</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/2.0.0 (2026-11-25)</h3>
+          <ul>
+          <li>2.0.0</li>
+          <li>feat: rename to version-catalogs-builder-gradle-settings-plugin</li>
+          <li>docs: document long-form catalog syntax and regenerate Dokka docs</li>
+          </ul>
+        </article>
+        <article class="changelog-release">
+          <h3>version/1.0.0 (2026-11-25)</h3>
+          <ul>
+          <li>1.0.0</li>
+          <li>feat: align naming to version-catalog-builder-gradle-settings-plugin</li>
+          <li>docs: add material design homepage and CNAME for custom domain</li>
+          <li>feat: initial commit for settings-subsystem-gradle-settings-plugin</li>
+          </ul>
+        </article>
+        <!-- CHANGELOG:END -->
+</div>
 <h2 id="license">License</h2>
 <p>MIT</p>
   </main>
