@@ -149,7 +149,7 @@ href="https://github.com/fnc314/gradle-version-catalogs-builder/actions/workflow
 src="https://github.com/fnc314/gradle-version-catalogs-builder/actions/workflows/ci.yml/badge.svg"
 alt="CI" /></a> <a
 href="https://github.com/fnc314/gradle-version-catalogs-builder/releases"><img
-src="https://img.shields.io/badge/version-4.0.2-blue.svg"
+src="https://img.shields.io/badge/version-4.1.0-blue.svg"
 alt="Version" /></a></p>
 <h2 id="overview">Overview</h2>
 <p>When designing multi-project Gradle architectures, monorepos, or
@@ -199,14 +199,14 @@ comparing prior and subsequent declarations via
 <p>In your <code>settings.gradle.kts</code>:</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>plugins <span class="op">{</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    id<span class="op">(</span><span class="st">&quot;dev.fnc314.gradle.plugins.version-catalogs-builder.settings&quot;</span><span class="op">)</span> version <span class="st">&quot;4.0.2&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    id<span class="op">(</span><span class="st">&quot;dev.fnc314.gradle.plugins.version-catalogs-builder.settings&quot;</span><span class="op">)</span> version <span class="st">&quot;4.1.0&quot;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Or declare it in your <code>settings.gradle.kts</code> using a
 version catalog:</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode toml"><code class="sourceCode toml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gradle/libs.versions.toml</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">[plugins]</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">version-catalogs-builder</span> <span class="op">=</span> <span class="op">{ </span><span class="dt">id</span><span class="op"> =</span> <span class="st">&quot;dev.fnc314.gradle.plugins.version-catalogs-builder.settings&quot;</span><span class="op">, </span><span class="dt">version</span><span class="op"> =</span> <span class="st">&quot;4.0.2&quot;</span><span class="op"> }</span></span></code></pre></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">version-catalogs-builder</span> <span class="op">=</span> <span class="op">{ </span><span class="dt">id</span><span class="op"> =</span> <span class="st">&quot;dev.fnc314.gradle.plugins.version-catalogs-builder.settings&quot;</span><span class="op">, </span><span class="dt">version</span><span class="op"> =</span> <span class="st">&quot;4.1.0&quot;</span><span class="op"> }</span></span></code></pre></div>
 <h2 id="samples">Samples</h2>
 <ul>
 <li><a
@@ -266,16 +266,28 @@ Environment variable override for the default catalog name.</li>
 <li><code>WORKSPACE_ROOT</code>: Standard continuous integration or
 monorepo workspace path override.</li>
 </ul>
-<h2 id="tasks">Mise &amp; Gradle Tasks</h2>
+<h2 id="mise--gradle-tasks">Mise &amp; Gradle Tasks</h2>
 <ul>
-<li><code>./gradlew check</code> — Runs unit tests, functional tests, and plugin validation.</li>
-<li><code>./gradlew publishPlugins</code> — Publishes the plugin to the Gradle Plugin Portal.</li>
-<li><code>mise run generate:docs</code> — Regenerates <code>docs/index.html</code> from <code>README.md</code>.</li>
-<li><code>mise run release --minor</code> — Generates <code>CHANGELOG.md</code>, updates <code>docs/index.html</code>, bumps versions, tags, and pushes.</li>
+<li><code>./gradlew check</code> — Runs unit tests, functional tests,
+and plugin validation.</li>
+<li><code>./gradlew publishPlugins</code> — Publishes the plugin to the
+Gradle Plugin Portal.</li>
+<li><code>mise run generate:docs</code> — Regenerates
+<code>docs/index.html</code> from <code>README.md</code>.</li>
+<li><code>mise run release --minor</code> — Generates
+<code>CHANGELOG.md</code>, updates <code>docs/index.html</code>, bumps
+versions, tags, and pushes.</li>
 </ul>
 <h2 id="changelog">Changelog</h2>
 <div class="changelog-list">
 <!-- CHANGELOG:START -->
+        <article class="changelog-release">
+          <h3>version/4.1.0 (2026-12-28)</h3>
+          <ul>
+          <li>docs: add tasks and changelog markers to README</li>
+          <li>chore: target Java 26, fix functional test isolation, and standardize changelog/site</li>
+          </ul>
+        </article>
         <article class="changelog-release">
           <h3>version/4.0.2 (2026-12-27)</h3>
           <ul>
@@ -383,6 +395,7 @@ monorepo workspace path override.</li>
         </article>
         <!-- CHANGELOG:END -->
 </div>
+
 <h2 id="license">License</h2>
 <p>MIT</p>
   </main>

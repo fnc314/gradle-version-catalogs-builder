@@ -2,6 +2,11 @@
 
 All notable changes across tagged `version/X.Y.Z` releases are listed below from newest to oldest. Each release lists up to 20 commit messages, with omitted historical commits summarized on the 21st bullet.
 
+## version/4.1.0 (2026-12-28)
+
+- docs: add tasks and changelog markers to README
+- chore: target Java 26, fix functional test isolation, and standardize changelog/site
+
 ## version/4.0.2 (2026-12-27)
 
 - chore(gradle): upgrade Gradle wrapper to 9.9.4
